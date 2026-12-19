@@ -1,0 +1,80 @@
+{
+  "raw_rows": 53940,
+  "clean_rows": 53907,
+  "split": {
+    "test_size": 0.3,
+    "random_state": 7
+  },
+  "encoding": "OneHotEncoder(cut/color/clarity); StandardScaler(numeric)",
+  "cv_rmse": {
+    "LinearRegression": 1127.2769325679683,
+    "Ridge": 1127.1918246818263,
+    "Lasso": 1128.637014205899,
+    "RFRegressor": 556.1221336252286,
+    "XGBRegressor": 565.587158203125
+  },
+  "test": {
+    "RFRegressor": {
+      "mae": 275.05434138761547,
+      "mse": 309729.4810215101,
+      "rmse": 556.5334500472636,
+      "r2": 0.9804001908095126
+    },
+    "XGBRegressor": {
+      "mae": 287.3452453613281,
+      "mse": 316658.78125,
+      "rmse": 562.7244274509504,
+      "r2": 0.9799616932868958
+    }
+  },
+  "top_features": [
+    {
+      "name": "y",
+      "importance": 0.3304
+    },
+    {
+      "name": "carat",
+      "importance": 0.2089
+    },
+    {
+      "name": "clarity_I1",
+      "importance": 0.1063
+    },
+    {
+      "name": "clarity_SI2",
+      "importance": 0.0493
+    },
+    {
+      "name": "clarity_SI1",
+      "importance": 0.0399
+    },
+    {
+      "name": "color_J",
+      "importance": 0.0369
+    },
+    {
+      "name": "clarity_IF",
+      "importance": 0.0348
+    },
+    {
+      "name": "z",
+      "importance": 0.0241
+    },
+    {
+      "name": "clarity_VVS1",
+      "importance": 0.0234
+    },
+    {
+      "name": "clarity_VVS2",
+      "importance": 0.0229
+    },
+    {
+      "name": "color_I",
+      "importance": 0.0188
+    },
+    {
+      "name": "clarity_VS2",
+      "importance": 0.018
+    }
+  ]
+}

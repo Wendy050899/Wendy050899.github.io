@@ -1,0 +1,8 @@
+# runtime / temp
+.cowork-temp/
+.work/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,49 @@
+{
+  "dataset": "Pima Indians Diabetes (768 rows, 8 features)",
+  "preprocessing": "0->NaN (Glucose/BloodPressure/SkinThickness/Insulin/BMI); median impute; StandardScaler; stratified 70/30",
+  "split": {
+    "test_size": 0.3,
+    "random_state": 42,
+    "stratify": true
+  },
+  "models": {
+    "MLP": {
+      "accuracy": 0.7532467532467533,
+      "precision": 0.6621621621621622,
+      "recall": 0.6049382716049383,
+      "f1": 0.632258064516129,
+      "roc_auc": 0.8167901234567901,
+      "confusion_matrix": [
+        [
+          125,
+          25
+        ],
+        [
+          32,
+          49
+        ]
+      ]
+    },
+    "LSTM-CNN": {
+      "accuracy": 0.7619047619047619,
+      "precision": 0.6585365853658537,
+      "recall": 0.6666666666666666,
+      "f1": 0.6625766871165644,
+      "roc_auc": 0.828395061728395,
+      "confusion_matrix": [
+        [
+          122,
+          28
+        ],
+        [
+          27,
+          54
+        ]
+      ]
+    }
+  },
+  "original": {
+    "MLP": 0.7446,
+    "LSTM-CNN": 0.7186
+  }
+}
