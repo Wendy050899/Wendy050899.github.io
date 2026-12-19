@@ -82,3 +82,18 @@
 | P07 医保稽核 | `P07_医保稽核/improved_claim.py` | 需要 `--data <claim.csv>`，无真实数据时不产生新指标 |
 
 > 脚本中的 `BASE` / `DATA` 是作者本机路径，复现前请改为自己的数据位置。P08 使用公开的 `diamonds.csv`，P11 糖尿病使用 Pima Indians Diabetes 数据集，P11 新闻聚类需要 1,900 条 4 类 `news.csv`（未随仓库提供）。
+
+## 在线查看
+
+- 可视化大屏：<https://wendy050899.github.io/>
+- 可视化图表画廊：<https://wendy050899.github.io/gallery.html>
+- GitHub 仓库：<https://github.com/Wendy050899/Wendy050899.github.io>
+
+### 扫码访问
+
+| 在线大屏 | 可视化图表画廊 |
+|:---:|:---:|
+| <img src="assets/qrcode.png" width="200" alt="在线大屏二维码"> | <img src="assets/qrcode_gallery.png" width="200" alt="图表画廊二维码"> |
+| <https://wendy050899.github.io/> | <https://wendy050899.github.io/gallery.html> |
+
+> 返回 [作品集首页](../README.md)
