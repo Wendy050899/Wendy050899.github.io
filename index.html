@@ -1317,6 +1317,7 @@ body{
       </div>
     </div>
     <div class="top-right">
+      <a class="status-pill gallery-link" href="gallery.html" title="查看全部可视化图表" style="text-decoration:none;cursor:pointer">图表画廊 ↗</a>
       <div class="status-pill" title="所有数值均可回溯至原材料"><i></i>证据模式 · STRICT</div>
       <div class="clock"><span id="dateText">2026.12.20</span><strong id="timeText">08:00:00</strong></div>
     </div>
@@ -1407,6 +1408,9 @@ body{
             <button class="tab" type="button" data-tab="stack" role="tab">技术栈</button>
             <button class="tab" type="button" data-tab="difficulty" role="tab">难点→方案</button>
             <button class="tab" type="button" data-tab="contribution" role="tab">贡献证据</button>
+            <button class="tab" type="button" data-tab="landscape" role="tab">项目版图</button>
+            <button class="tab" type="button" data-tab="improve" role="tab">复跑前后</button>
+            <button class="tab" type="button" data-tab="materials" role="tab">材料构成</button>
           </div>
         </div>
         <div id="mainChart" role="img" aria-label="项目数据可视化图表"></div>
@@ -4652,11 +4656,139 @@ const DATA = {
     baseline: { kicker: 'BENCHMARK', hint: '点击柱形跳转对应项目' },
     stack: { kicker: 'STACK COVERAGE', hint: '按 11 个项目单元统计' },
     difficulty: { kicker: 'PROBLEM → SOLUTION', hint: 'Sankey 映射 · 权重均为 1' },
-    contribution: { kicker: 'CONTRIBUTION EVIDENCE', hint: '不估算未提供的贡献占比' }
+    contribution: { kicker: 'CONTRIBUTION EVIDENCE', hint: '不估算未提供的贡献占比' },
+    landscape: { kicker: 'PORTFOLIO MAP', hint: '全局视图 · 与当前选中项目无关' },
+    improve: { kicker: 'REPRODUCED IMPROVEMENTS', hint: '全局视图 · 数值来自 改进版/ 复跑结果' },
+    materials: { kicker: 'MATERIAL UNITS', hint: '全局视图 · 按项目簇统计' }
   };
 
   function updateTabs() {
     $$('#tabs .tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+  }
+
+  /* ---------------- global overview charts ---------------- */
+  function landscapeOption() {
+    const cats = [
+      { name: '论文研究', value: 2, itemStyle: { color: '#A98BC9' } },
+      { name: '竞赛作品', value: 2, itemStyle: { color: '#8AA9C6' } },
+      { name: '软件工程', value: 1, itemStyle: { color: '#8FCBB8' } },
+      { name: '数据工程', value: 1, itemStyle: { color: '#D8A8A0' } },
+      { name: '数据挖掘', value: 4, itemStyle: { color: '#C4B0E3' } },
+      { name: '课程实验', value: 1, itemStyle: { color: '#9AAFC6' } }
+    ];
+    const years = ['2024', '2025', '2026'], yvals = [1, 2, 8];
+    const panelTitle = { color: '#33405A', fontSize: 12.5, fontWeight: 600, fontFamily: FONT_BODY };
+    return {
+      animationDuration: 800,
+      tooltip: {
+        ...tip('item'),
+        formatter: (x) => '<div style="font-family:' + FONT_BODY + '"><b>' + esc(x.name) + '</b>：' + x.value + (x.seriesType === 'pie' ? ' 个项目簇' : ' 个项目') + '</div>'
+      },
+      legend: {
+        ...legendBase, orient: 'vertical', left: '35%', top: 'middle', itemGap: 11, data: cats.map((c) => c.name),
+        formatter: (name) => { const it = cats.find((c) => c.name === name); return name + '  ' + it.value + ' 项'; }
+      },
+      title: [
+        { text: '项目类别分布', left: '3%', top: 4, textStyle: panelTitle },
+        { text: '项目年份分布', left: '57%', top: 4, textStyle: panelTitle }
+      ],
+      grid: [{ left: '57%', right: '5%', top: 56, bottom: 30, containLabel: true }],
+      xAxis: [{ gridIndex: 0, type: 'category', data: years, axisLine: { lineStyle: { color: '#D9D2E6' } }, axisTick: { show: false }, axisLabel: { color: '#5F6F84', fontSize: 11, fontFamily: FONT_NUM } }],
+      yAxis: [{ gridIndex: 0, ...valueAxis({ min: 0, max: 10, interval: 2 }) }],
+      series: [
+        { type: 'pie', radius: ['34%', '54%'], center: ['19%', '52%'], itemStyle: { borderColor: '#ffffff', borderWidth: 2 }, label: { show: false }, labelLine: { show: false }, data: cats },
+        {
+          type: 'bar', xAxisIndex: 0, yAxisIndex: 0, barWidth: 34,
+          data: yvals.map((v, i) => ({ value: v, itemStyle: { color: ['#D8CEE8', '#C4B0E3', '#A98BC9'][i], borderRadius: [4, 4, 0, 0] } })),
+          label: { show: true, position: 'top', formatter: '{c} 项', color: '#33405A', fontSize: 11, fontWeight: 600, fontFamily: FONT_BODY }
+        }
+      ]
+    };
+  }
+
+  function improveOption() {
+    const beforeColor = '#D5CEE4', afterColor = '#8FCBB8';
+    const panelTitle = { color: '#33405A', fontSize: 12, fontWeight: 600, fontFamily: FONT_BODY };
+    const catAxis = (gridIndex, data) => ({
+      gridIndex, type: 'category', inverse: true, data, axisTick: { show: false }, axisLine: { show: false },
+      axisLabel: { color: '#5F6F84', fontSize: 10, fontFamily: FONT_BODY }
+    });
+    const labelBase = { show: true, position: 'right', fontSize: 8.5, fontFamily: FONT_NUM };
+    return {
+      animationDuration: 800,
+      tooltip: {
+        ...tip('item'),
+        formatter: (x) => '<div style="font-family:' + FONT_BODY + '"><div style="color:#8fa0b8;font-size:10px">' + esc(x.name) + '</div><b>' + esc(x.seriesName) + '</b>：' + x.value + '</div>'
+      },
+      legend: { ...legendBase, top: 0, right: 6, data: ['复跑前', '复跑后'] },
+      title: [
+        { text: 'P08 钻石 · RMSE（越低越好）', left: '2%', top: 4, textStyle: panelTitle },
+        { text: 'P11 糖尿病 · 准确率 %', left: '35%', top: 4, textStyle: panelTitle },
+        { text: 'P11 新闻聚类 · 指标', left: '68%', top: 4, textStyle: panelTitle }
+      ],
+      grid: [
+        { left: '2%', width: '28%', top: 56, bottom: 24, containLabel: true },
+        { left: '35%', width: '28%', top: 56, bottom: 24, containLabel: true },
+        { left: '68%', width: '28%', top: 56, bottom: 24, containLabel: true }
+      ],
+      xAxis: [
+        { gridIndex: 0, ...valueAxis({ min: 0, max: 1600, interval: 400, axisLabel: { color: '#5F6F84', fontSize: 8.5, fontFamily: FONT_NUM } }) },
+        { gridIndex: 1, ...valueAxis({ min: 60, max: 80, interval: 5, axisLabel: { color: '#5F6F84', fontSize: 8.5, fontFamily: FONT_NUM, formatter: '{value}%' } }) },
+        { gridIndex: 2, ...valueAxis({ min: 0, max: 0.8, interval: 0.2, axisLabel: { color: '#5F6F84', fontSize: 8.5, fontFamily: FONT_NUM } }) }
+      ],
+      yAxis: [
+        catAxis(0, ['线性 CV', 'RF CV', 'XGB 测试']),
+        catAxis(1, ['MLP', 'LSTM-CNN']),
+        catAxis(2, ['轮廓系数', 'ARI'])
+      ],
+      series: [
+        { name: '复跑前', type: 'bar', xAxisIndex: 0, yAxisIndex: 0, barWidth: 12, barGap: '15%', itemStyle: { color: beforeColor, borderRadius: [0, 3, 3, 0] }, label: { ...labelBase, color: '#5F6F84' }, data: [1345.57, 553.13, 560.62] },
+        { name: '复跑后', type: 'bar', xAxisIndex: 0, yAxisIndex: 0, barWidth: 12, itemStyle: { color: afterColor, borderRadius: [0, 3, 3, 0] }, label: { ...labelBase, color: '#33405A', fontWeight: 600 }, data: [1127.19, 556.12, 562.72] },
+        { name: '复跑前', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, barWidth: 12, barGap: '15%', itemStyle: { color: beforeColor, borderRadius: [0, 3, 3, 0] }, label: { ...labelBase, color: '#5F6F84' }, data: [74.46, 71.86] },
+        { name: '复跑后', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, barWidth: 12, itemStyle: { color: afterColor, borderRadius: [0, 3, 3, 0] }, label: { ...labelBase, color: '#33405A', fontWeight: 600 }, data: [75.32, 76.19] },
+        { name: '复跑前', type: 'bar', xAxisIndex: 2, yAxisIndex: 2, barWidth: 12, barGap: '15%', itemStyle: { color: beforeColor, borderRadius: [0, 3, 3, 0] }, label: { ...labelBase, color: '#5F6F84' }, data: [0.0563, 0.4263] },
+        { name: '复跑后', type: 'bar', xAxisIndex: 2, yAxisIndex: 2, barWidth: 12, itemStyle: { color: afterColor, borderRadius: [0, 3, 3, 0] }, label: { ...labelBase, color: '#33405A', fontWeight: 600 }, data: [0.1381, 0.7022] }
+      ]
+    };
+  }
+
+  function materialsOption() {
+    const cats = [
+      { name: '论文 / 竞赛报告', value: 4, itemStyle: { color: '#A98BC9' } },
+      { name: '软件工程', value: 1, itemStyle: { color: '#D8A8A0' } },
+      { name: '数据采集', value: 1, itemStyle: { color: '#8AA9C6' } },
+      { name: '数据挖掘案例', value: 4, itemStyle: { color: '#8FCBB8' } },
+      { name: '课程实验', value: 38, itemStyle: { color: '#C4B0E3' } }
+    ];
+    const labels = ['P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P11 课程实验'];
+    const vals = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 38];
+    const panelTitle = { color: '#33405A', fontSize: 12.5, fontWeight: 600, fontFamily: FONT_BODY };
+    return {
+      animationDuration: 800,
+      tooltip: {
+        ...tip('item'),
+        formatter: (x) => '<div style="font-family:' + FONT_BODY + '"><b>' + esc(x.name) + '</b>：' + x.value + ' 个材料单元</div>'
+      },
+      legend: {
+        ...legendBase, orient: 'vertical', left: '35%', top: 'middle', itemGap: 11, data: cats.map((c) => c.name),
+        formatter: (name) => { const it = cats.find((c) => c.name === name); return name + '  ' + it.value + ' 项'; }
+      },
+      title: [
+        { text: '材料单元归属（48 项）', left: '3%', top: 4, textStyle: panelTitle },
+        { text: '各项目簇的材料单元数', left: '57%', top: 4, textStyle: panelTitle }
+      ],
+      grid: [{ left: '57%', right: '5%', top: 50, bottom: 22, containLabel: true }],
+      xAxis: [{ gridIndex: 0, ...valueAxis({ min: 0, max: 40, interval: 10, axisLabel: { color: '#5F6F84', fontSize: 8.5, fontFamily: FONT_NUM } }) }],
+      yAxis: [{ gridIndex: 0, type: 'category', inverse: true, data: labels, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: '#5F6F84', fontSize: 9, fontFamily: FONT_BODY } }],
+      series: [
+        { type: 'pie', radius: ['34%', '54%'], center: ['19%', '52%'], itemStyle: { borderColor: '#ffffff', borderWidth: 2 }, label: { show: false }, labelLine: { show: false }, data: cats },
+        {
+          type: 'bar', xAxisIndex: 0, yAxisIndex: 0, barWidth: 11,
+          data: vals.map((v, i) => ({ value: v, itemStyle: { color: i === 10 ? '#A98BC9' : '#CFC6E0', borderRadius: [0, 3, 3, 0] } })),
+          label: { show: true, position: 'right', color: '#5F6F84', fontSize: 8.5, fontFamily: FONT_NUM }
+        }
+      ]
+    };
   }
 
   function renderChart() {
@@ -4681,6 +4813,21 @@ const DATA = {
       sub = '左侧为难点，右侧为对应方案；每条链接权重为 1';
       note = '映射来自各项目正文的“难点与取舍”；Sankey 只表达对应关系，不表达收益大小或因果强度。';
       option = sankeyOption();
+    } else if (tab === 'landscape') {
+      title = '项目版图：类别与年份';
+      sub = '11 个项目簇：论文研究 / 竞赛作品 / 软件工程 / 数据工程 / 数据挖掘 / 课程实验';
+      note = '统计口径：portfolio-data.json 的 11 个项目簇；年份取材料标注，仅用于分布展示。';
+      option = landscapeOption();
+    } else if (tab === 'improve') {
+      title = '弱项复跑：改进前后对比';
+      sub = '3 项可复现改进：P08 钻石 RMSE、P11 糖尿病准确率、P11 新闻聚类指标';
+      note = '数据来源：改进版/ 各 result.json；树模型 RMSE 未提升，口径修正后不能再写“XGB 全面最优”。';
+      option = improveOption();
+    } else if (tab === 'materials') {
+      title = '材料单元构成';
+      sub = '48 个材料单元归并为 11 个项目簇；课程实验矩阵占 38 项';
+      note = '来源：复盘报告附录 A；P11 课程实验矩阵包含 38 个课程实验。';
+      option = materialsOption();
     } else {
       title = '个人贡献证据状态';
       sub = '按 11 个项目单元统计；只展示材料可确认的署名证据';
