@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>杨晓雯 · 项目作品集 | 三个项目，一个入口</title>
-<meta name="description" content="杨晓雯的求职项目总入口：agent-runtime-eval（可信 Agent 运行时）、pdd-network-experiment（社交裂变 AB 实验）、项目复盘可视化大屏。含项目直达链接与专属二维码。">
+<title>杨晓雯 · 项目作品集 | 五个项目，一个入口</title>
+<meta name="description" content="杨晓雯的求职项目总入口：agent-runtime-eval（可信 Agent 运行时）、智股协同决策引擎（多智能体）、pdd-network-experiment（社交裂变 AB 实验）、Java 多人即时通信系统、项目复盘可视化大屏。含项目直达链接与专属二维码。">
 <meta name="theme-color" content="#060A1A">
 <meta property="og:title" content="杨晓雯 · 项目作品集">
-<meta property="og:description" content="三个项目，一个入口：可信 Agent 运行时 · 社交裂变 AB 实验 · 项目复盘可视化大屏">
+<meta property="og:description" content="五个项目，一个入口：可信 Agent 运行时 · 多智能体智股决策引擎 · 社交裂变 AB 实验 · Java 多人即时通信系统 · 项目复盘可视化大屏">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='.55' stop-color='%2322D3EE'/%3E%3Cstop offset='1' stop-color='%23F472B6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23fff' text-anchor='middle'%3E%E6%9D%A8%3C/text%3E%3C/svg%3E">
 <style>
@@ -259,6 +259,7 @@
   .hint li:nth-child(1){--hd:#6366F1}
   .hint li:nth-child(2){--hd:#2DD4BF}
   .hint li:nth-child(3){--hd:#FB7185}
+  .hint li:nth-child(4){--hd:#F59E0B}
 
   /* 项目卡片 */
   .projects{display:flex;flex-direction:column;gap:clamp(18px,2.6vw,28px);padding-bottom:clamp(40px,6vw,64px)}
@@ -287,17 +288,23 @@
   .project:hover .spot{opacity:1}
   .project .p-main,.project .qr-col{position:relative;z-index:1}
   .p-01{--a1:#6D7CFF;--a2:#22D3EE}
-  .p-02{--a1:#2DD4BF;--a2:#A3E635}
-  .p-03{--a1:#C084FC;--a2:#FB7185}
+  .p-02{--a1:#F59E0B;--a2:#FB7185}
+  .p-03{--a1:#2DD4BF;--a2:#A3E635}
+  .p-04{--a1:#34D399;--a2:#22D3EE}
+  .p-05{--a1:#C084FC;--a2:#FB7185}
 
   .p-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
   .p-index{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.06em;padding:3px 13px;border-radius:999px;color:#061021;
     background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 20px -4px var(--a1)}
   .p-tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
     color:#DCE4FF;background:color-mix(in srgb,var(--a1) 14%,transparent);border:1px solid color-mix(in srgb,var(--a1) 34%,transparent);padding:4px 12px;border-radius:999px}
+  .p-role{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);padding:2px 0 2px 11px;border-left:1px solid color-mix(in srgb,var(--a2) 45%,transparent)}
   .p-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.1vw,2.05rem);line-height:1.25;letter-spacing:.005em;margin:0 0 6px;color:var(--ink);word-break:break-word}
   .p-sub{margin:0 0 12px;font-size:14.5px;font-weight:600;letter-spacing:.03em;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .p-desc{margin:0 0 20px;color:var(--ink-2);font-size:14.5px;line-height:1.85;max-width:56ch}
+  .tech{display:flex;flex-wrap:wrap;gap:6px 7px;margin:0 0 15px;padding:0;list-style:none}
+  .tech li{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink-2);padding:4px 9px;border-radius:7px;
+    background:rgba(255,255,255,.045);border:1px solid color-mix(in srgb,var(--a1) 26%,transparent)}
 
   .stats{display:flex;flex-wrap:wrap;gap:12px 30px;margin:0 0 22px;padding:16px 0 0;border-top:1px solid var(--hair);list-style:none}
   .stats li{display:flex;flex-direction:column;gap:1px;min-width:80px}
@@ -396,6 +403,8 @@
   .project:nth-child(1){animation-delay:.3s}
   .project:nth-child(2){animation-delay:.4s}
   .project:nth-child(3){animation-delay:.5s}
+  .project:nth-child(4){animation-delay:.6s}
+  .project:nth-child(5){animation-delay:.7s}
 </style>
 </head>
 <body>
@@ -488,13 +497,14 @@
   </header>
 
   <section class="hero">
-    <p class="eyebrow"><span class="dot"></span><b>Selected Projects</b> · 三个项目</p>
-    <h1>三个项目，<br><span class="grad">一个入口。</span></h1>
-    <p class="lede">从可信 Agent 运行时，到社交裂变 AB 实验，再到项目复盘可视化大屏。点击按钮直达项目主页，或扫描每个项目专属的二维码。</p>
+    <p class="eyebrow"><span class="dot"></span><b>Selected Projects</b> · 五个项目</p>
+    <h1>五个项目，<br><span class="grad">一个入口。</span></h1>
+    <p class="lede">我是杨晓雯，韩山师范学院数据科学与大数据技术 2027 届本科生，求职方向为 AI 应用开发 / 后端开发实习。这里汇总我独立完成或核心参与的五个项目：从可信 Agent 运行时、多智能体智股决策引擎，到因果推断 AB 实验、Java 并发聊天系统与作品集复盘大屏。</p>
     <ul class="hint">
+      <li>2027 届本科 · 可随时到岗 · 实习至 2027.05 · 每周 6–7 天</li>
+      <li>求职方向：AI 应用开发 / 后端开发实习</li>
       <li>点击直达，手机与电脑均可打开</li>
-      <li>所有项目公开可访问，无需登录</li>
-      <li>二维码内容与下方链接一致</li>
+      <li>所有项目公开可访问，二维码与链接一致</li>
     </ul>
   </section>
 
@@ -507,9 +517,11 @@
         <div class="p-head">
           <span class="p-index">01</span>
           <span class="p-tag">AI 工程 · Agent 基础设施</span>
+          <span class="p-role">独立开发 · 2026.12</span>
         </div>
         <h2 class="p-title">agent-runtime-eval</h2>
         <p class="p-sub">可信 Agent 运行时 + 权限审计 + EvalOps 评测门禁平台</p>
+        <ul class="tech"><li>Python</li><li>FastAPI</li><li>SQLite / PostgreSQL</li><li>pytest</li><li>Docker</li><li>GitHub Actions</li></ul>
         <p class="p-desc">面向企业工单与售后退款场景，让 Agent 的每一次写入都可信、可审计、可验收：显式状态机、审批契约、幂等对账、独立验收与版本化评测门禁，实现零越权、零重复退款、崩溃不脏写。</p>
         <ul class="stats">
           <li><b>97</b><span>项测试通过</span></li>
@@ -536,15 +548,54 @@
     </article>
 
     <!-- 02 -->
-    <article class="project p-02" id="pdd-network-experiment">
+    <article class="project p-02" id="zhigu-engine">
       <span class="spot" aria-hidden="true"></span>
       <div class="p-main">
         <div class="p-head">
           <span class="p-index">02</span>
+          <span class="p-tag">多智能体 · 金融科技</span>
+          <span class="p-role">核心开发 · 论文第三作者 · 2025.11–2026.01</span>
+        </div>
+        <h2 class="p-title">智股协同决策引擎</h2>
+        <p class="p-sub">多智能体强化学习驱动的股票协同决策系统</p>
+        <ul class="tech"><li>Python</li><li>GPT-4o API</li><li>RoBERTa</li><li>MARL / CTDE</li><li>WebSocket</li><li>跨模态注意力</li></ul>
+        <p class="p-desc">把新闻舆情、K 线图像与行情数据交给 7 类 Agent 分工协作：数据采集 → 分析 → 决策 → 执行四层架构，跨模态注意力融合图文信号，分层奖励 + CTDE 训练，让每一次买卖决策有据可查、风险可控。</p>
+        <ul class="stats">
+          <li><b>24.5%</b><span>累计收益率</span></li>
+          <li><b>2.8</b><span>年化夏普比率</span></li>
+          <li><b>-7.2%</b><span>最大回撤</span></li>
+          <li><b>95.3%</b><span>决策一致性</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="assets/zhigu-paper.pdf" target="_blank" rel="noopener">阅读论文全文 <span class="arr">↗</span></a>
+          <a class="btn btn-ghost" href="https://doi.org/10.12417/2982-3382.25.04.014" target="_blank" rel="noopener">DOI 检索页 <span class="arr">↗</span></a>
+          <button class="btn-text" type="button" data-copy="https://wendy050899.github.io/projects/assets/zhigu-paper.pdf">复制论文链接</button>
+        </div>
+        <p class="p-extra">论文：吴泽龙、廖思晴、杨晓雯、王枝宁《多智能体强化学习驱动的智股协同决策研究》，《经济市场与金融研究》2025 年第 1 卷第 4 期，第 44–49 页。</p>
+      </div>
+      <aside class="qr-col">
+        <button class="qr-tile" type="button" data-qr="assets/qr-zhigu-paper.png" data-qr-title="智股协同决策引擎 · 论文全文" data-qr-url="https://wendy050899.github.io/projects/assets/zhigu-paper.pdf" aria-label="放大查看智股协同决策引擎论文二维码">
+          <img src="assets/qr-zhigu-paper.png" width="820" height="820" alt="智股协同决策引擎论文二维码" loading="lazy">
+          <span class="qr-cap">扫码阅读论文全文</span>
+        </button>
+        <div class="qr-meta">
+          <span class="qr-url">wendy050899.github.io/<br>projects/assets/zhigu-paper.pdf</span>
+        </div>
+      </aside>
+    </article>
+
+    <!-- 03 -->
+    <article class="project p-03" id="pdd-network-experiment">
+      <span class="spot" aria-hidden="true"></span>
+      <div class="p-main">
+        <div class="p-head">
+          <span class="p-index">03</span>
           <span class="p-tag">数据分析 · 因果推断</span>
+          <span class="p-role">独立开发</span>
         </div>
         <h2 class="p-title">pdd-network-experiment</h2>
         <p class="p-sub">社交裂变场景下的网络干扰 AB 实验与增长决策系统</p>
+        <ul class="tech"><li>Python</li><li>DuckDB</li><li>SQL</li><li>聚类 Bootstrap</li><li>AB 实验 / 因果推断</li><li>pytest</li></ul>
         <p class="p-desc">解决用户级随机实验因好友溢出污染对照组、低估上线总效应的问题：双世界随机、暴露映射、聚类 bootstrap 与全成本 ROI，量化污染并拆分直接效应与溢出效应，最终给出「灰度上线」的护栏决策。</p>
         <ul class="stats">
           <li><b>+3.17pp</b><span>Cluster ITT</span></li>
@@ -570,16 +621,54 @@
       </aside>
     </article>
 
-    <!-- 03 -->
-    <article class="project p-03" id="portfolio-dashboard">
+    <!-- 04 -->
+    <article class="project p-04" id="chat-system">
       <span class="spot" aria-hidden="true"></span>
       <div class="p-main">
         <div class="p-head">
-          <span class="p-index">03</span>
+          <span class="p-index">04</span>
+          <span class="p-tag">Java · 并发网络编程</span>
+          <span class="p-role">独立开发 · 2025.09–2025.10</span>
+        </div>
+        <h2 class="p-title">多人即时通信系统</h2>
+        <p class="p-sub">基于 Socket 的 C/S 架构多人实时聊天系统</p>
+        <ul class="tech"><li>Java</li><li>Socket</li><li>ExecutorService</li><li>ConcurrentHashMap</li><li>MySQL</li><li>JDBC</li></ul>
+        <p class="p-desc">用线程池承接多客户端并发、以自定义协议保证消息可靠转发、用 ConcurrentHashMap 缓存在线用户，并实现公聊 / 私聊路由、聊天记录持久化与数据库异常降级——即使持久化故障，核心消息转发也不中断。</p>
+        <ul class="stats">
+          <li><b>C/S</b><span>客户端 / 服务端架构</span></li>
+          <li><b>线程池</b><span>多客户端并发管理</span></li>
+          <li><b>公 / 私聊</b><span>消息精准路由</span></li>
+          <li><b>SQL 防护</b><span>PreparedStatement</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Wendy050899/Wendy050899.github.io/tree/main/%E5%A4%9A%E4%BA%BA%E8%81%8A%E5%A4%A9%E7%B3%BB%E7%BB%9F" target="_blank" rel="noopener">查看源码 <span class="arr">↗</span></a>
+          <button class="btn-text" type="button" data-copy="https://github.com/Wendy050899/Wendy050899.github.io/tree/main/%E5%A4%9A%E4%BA%BA%E8%81%8A%E5%A4%A9%E7%B3%BB%E7%BB%9F">复制链接</button>
+        </div>
+        <p class="p-extra">亮点：ExecutorService 线程池 · ConcurrentHashMap 在线用户缓存 · 数据库异常降级 · JDBC 持久化</p>
+      </div>
+      <aside class="qr-col">
+        <button class="qr-tile" type="button" data-qr="assets/qr-chat-system.png" data-qr-title="多人即时通信系统 · 源码" data-qr-url="https://github.com/Wendy050899/Wendy050899.github.io/tree/main/%E5%A4%9A%E4%BA%BA%E8%81%8A%E5%A4%A9%E7%B3%BB%E7%BB%9F" aria-label="放大查看多人即时通信系统源码二维码">
+          <img src="assets/qr-chat-system.png" width="1060" height="1060" alt="多人即时通信系统源码二维码" loading="lazy">
+          <span class="qr-cap">扫码查看项目源码</span>
+        </button>
+        <div class="qr-meta">
+          <span class="qr-url">github.com/Wendy050899/<br>Wendy050899.github.io</span>
+        </div>
+      </aside>
+    </article>
+
+    <!-- 05 -->
+    <article class="project p-05" id="portfolio-dashboard">
+      <span class="spot" aria-hidden="true"></span>
+      <div class="p-main">
+        <div class="p-head">
+          <span class="p-index">05</span>
           <span class="p-tag">数据可视化 · 作品集</span>
+          <span class="p-role">独立开发</span>
         </div>
         <h2 class="p-title">Wendy050899.github.io</h2>
         <p class="p-sub">项目复盘与证据驾驶舱 · 个人作品集在线大屏</p>
+        <ul class="tech"><li>HTML / CSS / JS</li><li>ECharts</li><li>GitHub Pages</li><li>数据可视化</li></ul>
         <p class="p-desc">把论文、竞赛、课程项目与数据分析成果汇总为一座可交互的在线大屏：项目版图、基线对照、技术栈覆盖与证据构成，另有 32 张图表组成的可视化画廊，可分类筛选、点击放大。</p>
         <ul class="stats">
           <li><b>11</b><span>个项目</span></li>
